@@ -3,6 +3,8 @@ title: How I Use AI
 summary: I use AI in so many aspects of my life. This is how.
 published: 2026-12-06
 category: applied-ai
+cover: ./cover.jpg
+coverAlt: Impressionist painting of a glowing laptop on a desk beside a cup of coffee, with books, a light bulb, a pen, a picture and code symbols swirling up from the screen.
 draft: false
 ---
 

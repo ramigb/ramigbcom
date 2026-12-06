@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props
 const { Content } = await render(post)
 ---
-<Base title={`${post.data.title} · Rami GB`} description={post.data.summary}>
+<Base title={`${post.data.title} · Rami GB`} description={post.data.summary} published={post.data.published} image={post.data.cover} imageAlt={post.data.coverAlt ?? post.data.title}>
 <article class="post">
   <div class="read">
     <a href="/">← Back</a>
