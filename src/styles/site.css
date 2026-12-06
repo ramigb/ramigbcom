@@ -1,15 +1,17 @@
-  /* Noto Sans, SIL Open Font License (fonts/OFL.txt) */
-  @font-face { font-family: "Noto Sans"; src: url(/fonts/noto-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Noto Sans"; src: url(/fonts/noto-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Noto Sans"; src: url(/fonts/noto-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Noto Sans"; src: url(/fonts/noto-sans-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  /* Barlow, SIL Open Font License (fonts/OFL-Barlow.txt): body text */
+  @font-face { font-family: "Barlow"; src: url(/fonts/barlow-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(/fonts/barlow-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(/fonts/barlow-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(/fonts/barlow-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+  /* Doto, SIL Open Font License (fonts/OFL-Doto.txt): dot-matrix font for titles */
+  @font-face { font-family: "Doto"; src: url(/fonts/doto-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
   /* VT323, SIL Open Font License (fonts/OFL-VT323.txt): pixel font for the note on the desk */
   @font-face { font-family: "VT323"; src: url(/fonts/vt323-latin-400-normal.woff2) format("woff2"); font-display: swap; }
   :root {
     --bg: #15120f; --panel: #1d1915; --line: #2e2822;
     --text: #efe6d8; --dim: #a89c8b; --accent: #e8a23a; --accent-2: #6fd3d3;
-    --serif: "Noto Sans", system-ui, sans-serif;
-    --sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Doto", "Barlow", system-ui, sans-serif;
+    --sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
@@ -89,3 +91,6 @@
   /* post pages: the posts use # for section headings */
   article.post { display: block; position: static; }
   article .body h1, article .body h2, article .body h3 { font: 600 24px var(--serif); margin: 40px 0 8px; letter-spacing: 0; text-transform: none; color: var(--text); }
+
+  /* SL sign look for the Doto titles: amber with a soft glow */
+  .cover .title, .name, article h1, article h3, article .body :is(h1, h2, h3) { color: var(--accent); text-shadow: 0 0 .3em #e8a23a66; }

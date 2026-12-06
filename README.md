@@ -42,4 +42,4 @@ Also built: `/blog/rss.xml`, `/sitemap-index.xml`, a 404 page, and redirects fro
 
 `mockup/` is the original one-file design, kept for comparison.
 
-Fonts: Noto Sans and VT323, SIL Open Font License (`public/fonts/`).
+Fonts: Barlow, Doto and VT323, SIL Open Font License (`public/fonts/`).
