@@ -44,8 +44,14 @@
   .name { font: 600 21px/1.2 var(--serif); }
   .line { display: block; color: var(--dim); font: 15px/1.5 var(--sans); margin-top: 3px; }
   .play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); transition: .2s; }
-  summary:hover .play, details[open] .play { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-  details[open] .play::before { content: "❚❚"; font-size: 11px; }
+  .play { display: flex; justify-content: center; align-items: center; gap: 2px; }
+  summary:hover .play, details[open] .play { background: var(--accent); color: var(--bg); border-color: var(--accent); box-shadow: 0 0 .8em #e8a23a66; }
+  /* open track: three equalizer bars bounce while its note rings (about 1.5 s), then rest as a level meter */
+  .play i { display: none; width: 3px; height: 14px; background: currentColor; animation: eq .45s ease-in-out 3; }
+  .play i:nth-child(1) { height: 8px; animation-duration: .5s; }
+  .play i:nth-child(3) { height: 11px; animation-duration: .38s; animation-iteration-count: 4; }
+  details[open] .play i { display: block; }
+  @keyframes eq { 50% { transform: scaleY(.3); } }
   details:not([open]) .play::before { content: "▶"; font-size: 12px; margin-left: 2px; }
   summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .stage { padding: 0 4px 24px 52px; }
@@ -86,7 +92,7 @@
     .cover { position: static; max-width: 384px; }
     .stage { padding-left: 4px; }
   }
-  @media (prefers-reduced-motion: reduce) { .now .dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .now .dot, .play i { animation: none; } }
 
   /* post pages: the posts use # for section headings */
   article.post { display: block; position: static; }

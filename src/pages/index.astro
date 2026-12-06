@@ -34,7 +34,7 @@ const latest = log[0]?.body?.trim()
       <ol class="tracks">
         {lab.map((t, i) => { const { Content } = labBodies[i]; return (
         <li><details data-note={i}>
-          <summary><span class="no">{String(i + 1).padStart(2, '0')}</span><span><span class="name">{t.data.name}</span><span class="line">{t.data.line}</span></span><span class="play" aria-hidden="true"></span></summary>
+          <summary><span class="no">{String(i + 1).padStart(2, '0')}</span><span><span class="name">{t.data.name}</span><span class="line">{t.data.line}</span></span><span class="play" aria-hidden="true"><i></i><i></i><i></i></span></summary>
           <div class="stage">
             <Content />
             {t.data.embed && <iframe src={t.data.embed} loading="lazy" title={t.data.name}></iframe>}
