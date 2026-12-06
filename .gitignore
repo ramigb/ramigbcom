@@ -1,6 +1,5 @@
 node_modules
 dist
+.astro
 *.local
-scripts/out
-qa-screens
-*.zip
+.drafts

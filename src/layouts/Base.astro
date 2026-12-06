@@ -1,0 +1,26 @@
+---
+import '../styles/site.css'
+interface Props { title: string; description: string }
+const { title, description } = Astro.props
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<link rel="alternate" type="application/rss+xml" title="Rami GB · The Mind" href="/blog/rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
+<meta property="og:image" content={new URL('/og.png', Astro.site)}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/noto-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<slot />
+</body>
+</html>

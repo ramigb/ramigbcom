@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rami GB · Human. Curious. Unfinished.</title>
+<meta name="description" content="Rami GB builds applied AI, agent tools and music software in Stockholm.">
+<style>
+  /* Noto Sans, SIL Open Font License (fonts/OFL.txt) */
+  @font-face { font-family: "Noto Sans"; src: url(fonts/noto-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Noto Sans"; src: url(fonts/noto-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Noto Sans"; src: url(fonts/noto-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Noto Sans"; src: url(fonts/noto-sans-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  /* VT323, SIL Open Font License (fonts/OFL-VT323.txt): pixel font for the note on the desk */
+  @font-face { font-family: "VT323"; src: url(fonts/vt323-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+  :root {
+    --bg: #15120f; --panel: #1d1915; --line: #2e2822;
+    --text: #efe6d8; --dim: #a89c8b; --accent: #e8a23a; --accent-2: #6fd3d3;
+    --serif: "Noto Sans", system-ui, sans-serif;
+    --sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 56px 24px 96px; }
+
+  .now { font-size: 14px; color: var(--dim); display: flex; gap: 10px; align-items: center; margin-bottom: 48px; }
+  .now .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  .album { display: grid; grid-template-columns: 384px 1fr; /* 3x the 128px scene, so every pixel is the same size */ gap: 48px; align-items: start; }
+  .cover { position: sticky; top: 32px; }
+  .cover .art { display: block; width: 100%; aspect-ratio: 1; border-radius: 6px; image-rendering: pixelated;
+    box-shadow: 0 30px 60px -20px #000c, 0 0 0 1px #ffffff10; }
+  .art-wrap { position: relative; container-type: inline-size; }
+  /* sits on the front of the pixel desk (rows 107-124 of 128) */
+  .art-note { position: absolute; left: 4%; right: 4%; top: 84.5%; height: 12.5%; margin: 0; display: grid; place-items: center;
+    text-align: center; font-family: "VT323", monospace; font-size: 3.85cqw; /* scales with the picture, so the lines break the same everywhere */ line-height: 1.05; color: #c9ad8c; opacity: .8; }
+  .cover .title { font: 600 30px/1.15 var(--serif); margin: 22px 0 6px; }
+  .cover h1 { font: 400 15px var(--sans); color: var(--dim); margin: 0 0 10px; }
+  .cover p { margin: 0 0 18px; }
+  .links { display: flex; gap: 16px; font-size: 15px; }
+
+  h2 { font: 400 13px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin: 0 0 12px; }
+  .tracks { list-style: none; margin: 0 0 56px; padding: 0; border-top: 1px solid var(--line); }
+  .tracks li { border-bottom: 1px solid var(--line); }
+  details summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; padding: 18px 4px; }
+  details summary::-webkit-details-marker { display: none; }
+  .no { color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .name { font: 600 21px/1.2 var(--serif); }
+  .line { display: block; color: var(--dim); font: 15px/1.5 var(--sans); margin-top: 3px; }
+  .play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); transition: .2s; }
+  summary:hover .play, details[open] .play { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  details[open] .play::before { content: "❚❚"; font-size: 11px; }
+  details:not([open]) .play::before { content: "▶"; font-size: 12px; margin-left: 2px; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { padding: 0 4px 24px 52px; }
+  .stage p { margin: 0 0 14px; color: var(--text); opacity: .88; }
+  .stage iframe { width: 100%; height: 380px; border: 1px solid var(--line); border-radius: 6px; background: #000; }
+  .stage pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font-size: 14px; overflow-x: auto; margin: 0 0 14px; }
+
+  .notes a.post { display: block; text-decoration: none; color: inherit; padding: 18px 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .notes a.post:hover .name { color: var(--accent); }
+  .meta { color: var(--dim); font-size: 14px; }
+
+  /* Liner notes reading view: shown when the URL ends in #how-i-use-ai */
+  article { display: none; }
+  article:target { display: block; position: fixed; inset: 0; overflow-y: auto; background: var(--bg); z-index: 5; }
+  article .read { max-width: 660px; margin: 0 auto; padding: 56px 24px 120px; font-size: 19px; line-height: 1.75; }
+  article h1 { font: 600 40px/1.15 var(--serif); margin: 12px 0 8px; }
+  article h3 { font: 600 24px var(--serif); margin: 40px 0 8px; }
+
+  .log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .log li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  footer { margin-top: 72px; color: var(--dim); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .album { grid-template-columns: 1fr; gap: 32px; }
+    .cover { position: static; max-width: 384px; }
+    .stage { padding-left: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .now .dot { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="now"><span class="dot"></span> Now playing: RamiWebDAW 0.1.4, with phrases and playing styles.</div>
+
+  <div class="album">
+    <aside class="cover">
+      <div class="art-wrap"><canvas class="art" id="scene" width="128" height="128" role="img" aria-label="Pixel art: someone in headphones making music at a desk at night, a cat asleep on the window sill, fairy lights, and a rainy city with a passing train outside"></canvas>
+        <p class="art-note">This is not me, unfortunately I don't own a cat, but Claude made it and I rolled with it because it's so cute</p></div>
+      <p class="title">Human. Curious. Unfinished.</p>
+      <h1>Rami GB · Stockholm</h1>
+      <p>I make software, music, machines and occasionally a mess.</p>
+      <p>I'm fascinated by things that don't exist yet, and I spend an unreasonable amount of time trying to make them exist.</p>
+      <div class="links">
+        <a href="https://github.com/ramigb">GitHub</a>
+        <a href="https://www.linkedin.com/in/ramigb/">LinkedIn</a>
+        <a href="#how-i-use-ai">Notes</a>
+      </div>
+    </aside>
+
+    <main>
+      <h2>The Lab · Things I build</h2>
+      <ol class="tracks">
+        <li><details data-note="0">
+          <summary><span class="no">01</span><span><span class="name">RamiWebDAW</span><span class="line">A music studio where an AI agent plays alongside you.</span></span><span class="play" aria-hidden="true"></span></summary>
+          <div class="stage">
+            <p>A personal DAW, open to everyone. Agents can hear, play and shape sound. Try the beat right here:</p>
+            <iframe src="https://ramigb.github.io/ramiwebdaw/" loading="lazy" title="RamiWebDAW site"></iframe>
+          </div>
+        </details></li>
+        <li><details data-note="2">
+          <summary><span class="no">02</span><span><span class="name">Pipo</span><span class="line">Durable pipelines for humans and agents.</span></span><span class="play" aria-hidden="true"></span></summary>
+          <div class="stage">
+            <p>A pipeline is one plain YAML file. Every packet is saved before it is processed, so work resumes after a crash.</p>
+<pre>pipo: 1
+name: heartbeat
+# appends a record every five seconds,
+# then checks the line reached the file</pre>
+            <p><a href="https://github.com/ramigb/pipo">See Pipo on GitHub →</a></p>
+          </div>
+        </details></li>
+        <li><details data-note="4">
+          <summary><span class="no">03</span><span><span class="name">Epoptes</span><span class="line">Autonomous work, under watch.</span></span><span class="play" aria-hidden="true"></span></summary>
+          <div class="stage">
+            <p>Runs long Claude Code, Codex, pi or Antigravity sessions overnight in fresh-context cycles, with a live dashboard and a board to steer them.</p>
+            <iframe src="https://ramigb.github.io/epoptes/" loading="lazy" title="Epoptes site"></iframe>
+          </div>
+        </details></li>
+      </ol>
+
+      <h2>The Mind · Things I wonder</h2>
+      <div class="notes">
+        <a class="post" href="#how-i-use-ai">
+          <span class="meta">8 Nov 2026 · Applied AI</span>
+          <span class="name" style="display:block">How I Use AI</span>
+          <span class="line">I use AI in so many aspects of my life. This is how.</span>
+        </a>
+      </div>
+
+      <h2 style="margin-top:56px">Changelog · Unfinished, on purpose</h2>
+      <ul class="log">
+        <li><span class="meta">4 Dec 2026</span> RamiWebDAW 0.1.4: phrases, playing styles, clips between tracks.</li>
+        <li><span class="meta">29 Nov 2026</span> RamiWebDAW went public, with its own site.</li>
+        <li><span class="meta">8 Nov 2026</span> Wrote "How I Use AI".</li>
+      </ul>
+
+      <footer>Made in Stockholm. Still in development.</footer>
+    </main>
+  </div>
+</div>
+
+<article id="how-i-use-ai">
+  <div class="read">
+    <a href="#">← Back</a>
+    <p class="meta" style="margin-top:32px">8 Nov 2026 · Applied AI</p>
+    <h1>How I Use AI</h1>
+    <h3>The start</h3>
+    <p>So I started coding almost 27 years ago. Maybe a bit more if you consider the <a href="https://en.wikipedia.org/wiki/QuickBASIC">QuickBasic</a> and <a href="https://en.wikipedia.org/wiki/Logo_(programming_language)">Logo</a> weekly classes we had in my Jenin high school. The first time I wrote code for personal use was in Visual Basic. I still remember asking a relative to buy the book for me from Jordan. It was a thick Arabic book about how to program in Visual Basic. I loved it!</p>
+    <p>Then I moved to PHP, then Ruby (to do Rails), then JavaScript (I loved jQuery). I loved, and still love, programming, frameworks, libraries and anything that works like you'd expect it to.</p>
+    <h3>Enter 2022</h3>
+    <p>I started using Copilot to autocomplete code! I was blown away! I even made a <a href="https://youtu.be/w4fXc9z3gBQ">video in Arabic</a> in October 2022 to share with my friends how awesome this tool is, and I immediately knew this is the future.</p>
+    <p class="meta">(Mockup: the full post goes here.)</p>
+  </div>
+</article>
+
+<script src="scene.js"></script>
+<script>
+  // One soft note when a track opens; pentatonic so any order sounds fine.
+  const notes = [220, 247.5, 277.2, 330, 370.7];
+  let ctx;
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    document.querySelectorAll('details[open]').forEach(o => o !== d && (o.open = false));
+    ctx ??= new AudioContext();
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = notes[d.dataset.note] * 2;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+  }));
+</script>
+</body>
+</html>

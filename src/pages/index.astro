@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import { categories, fmtDate, getPosts } from '../site'
+import { Content as Studio } from '../../content/studio.md'
+
+const lab = (await getCollection('lab')).sort((a, b) => a.data.order - b.data.order)
+const labBodies = await Promise.all(lab.map((t) => render(t)))
+const posts = await getPosts()
+const log = (await getCollection('changelog')).sort((a, b) => +b.data.date - +a.data.date)
+const latest = log[0]?.body?.trim()
+---
+<Base title="Rami GB · Human. Curious. Unfinished." description="Rami GB builds applied AI, agent tools and music software in Stockholm.">
+<div class="wrap">
+  {latest && <div class="now"><span class="dot"></span> Now playing: {latest}</div>}
+
+  <div class="album">
+    <aside class="cover">
+      <div class="art-wrap"><canvas class="art" id="scene" width="128" height="128" role="img" aria-label="Pixel art: someone in headphones making music at a desk at night, a cat asleep on the window sill, fairy lights, and a rainy city with a passing train outside"></canvas>
+        <p class="art-note">This is not me, unfortunately I don't own a cat, but Claude made it and I rolled with it because it's so cute</p></div>
+      <p class="title">Human. Curious. Unfinished.</p>
+      <h1>Rami GB · Stockholm</h1>
+      <p>I make software, music, machines and occasionally a mess.</p>
+      <p>I'm fascinated by things that don't exist yet, and I spend an unreasonable amount of time trying to make them exist.</p>
+      <div class="links">
+        <a href="https://github.com/ramigb">GitHub</a>
+        <a href="https://www.linkedin.com/in/ramigb/">LinkedIn</a>
+        <a href="#notes">Notes</a>
+      </div>
+    </aside>
+
+    <main>
+      <h2>The Lab · Things I build</h2>
+      <ol class="tracks">
+        {lab.map((t, i) => { const { Content } = labBodies[i]; return (
+        <li><details data-note={i}>
+          <summary><span class="no">{String(i + 1).padStart(2, '0')}</span><span><span class="name">{t.data.name}</span><span class="line">{t.data.line}</span></span><span class="play" aria-hidden="true"></span></summary>
+          <div class="stage">
+            <Content />
+            {t.data.embed && <iframe src={t.data.embed} loading="lazy" title={t.data.name}></iframe>}
+          </div>
+        </details></li>
+        )})}
+      </ol>
+
+      <h2 id="notes">The Mind · Things I wonder</h2>
+      <div class="notes">
+        {posts.map((p) => (
+        <a class="post" href={`/blog/${p.id}/`}>
+          <span class="meta">{fmtDate(p.data.published)} · {categories[p.data.category]}</span>
+          <span class="name" style="display:block">{p.data.title}</span>
+          <span class="line">{p.data.summary}</span>
+        </a>
+        ))}
+      </div>
+
+      <h2 style="margin-top:56px">Changelog · Unfinished, on purpose</h2>
+      <ul class="log">
+        {log.map((e) => <li><span class="meta">{fmtDate(e.data.date)}</span> {e.body?.trim()}</li>)}
+      </ul>
+
+      <h2 style="margin-top:56px">The Studio · Things I hear</h2>
+      <div class="studio"><Studio /><details class="more"><summary></summary></details></div>
+
+      <footer>Made in Stockholm. Still in development.</footer>
+    </main>
+  </div>
+</div>
+
+<script is:inline src="/scene.js"></script>
+<script is:inline>
+  // One soft note when a track opens; pentatonic so any order sounds fine.
+  const notes = [220, 247.5, 277.2, 330, 370.7];
+  let ctx;
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    document.querySelectorAll('details[open]').forEach(o => o !== d && (o.open = false));
+    ctx ??= new AudioContext();
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = notes[(d.dataset.note * 2) % notes.length] * 2;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+  }));
+</script>
+</Base>
